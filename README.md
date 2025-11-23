@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ScribeAI
+
+Enterprise-grade AI-powered meeting transcription platform built for AttackCapital.
+
+## Features
+
+- 🎙️ Real-time audio capture from microphone or browser tabs
+- 🤖 AI-powered transcription using Google Gemini API
+- 📝 Intelligent meeting summaries and insights
+- 🔄 Real-time collaboration with Socket.io
+- 🔐 Secure authentication with Better Auth
+- 📊 Session management and history
+- 🎯 Production-ready architecture
+
+## Tech Stack
+
+- **Frontend**: Next.js 14, React 19, TypeScript, Tailwind CSS
+- **Backend**: Node.js, Socket.io WebSocket server
+- **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: Better Auth
+- **AI**: Google Gemini API
+- **Testing**: Vitest, React Testing Library
+- **Code Quality**: ESLint, Prettier
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- PostgreSQL database
+- Google Gemini API key
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone <repository-url>
+cd scribe-ai
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Set up environment variables:
+
+```bash
+cp .env.example .env.local
+```
+
+Edit `.env.local` with your actual values:
+
+- `DATABASE_URL`: PostgreSQL connection string
+- `GEMINI_API_KEY`: Your Google Gemini API key
+- `BETTER_AUTH_SECRET`: Random 32+ character secret
+- `BETTER_AUTH_URL`: Your app URL (http://localhost:3000 for dev)
+- `NEXT_PUBLIC_SOCKET_URL`: WebSocket server URL
+
+4. Set up the database:
+
+```bash
+npm run db:generate
+npm run db:migrate
+```
+
+5. Start the development servers:
+
+Terminal 1 (Next.js app):
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Terminal 2 (WebSocket server):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run server:dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Available Scripts
 
-## Learn More
+- `npm run dev` - Start Next.js development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run format` - Format code with Prettier
+- `npm test` - Run test suite
+- `npm run test:ui` - Run tests with UI
+- `npm run type-check` - TypeScript type checking
+- `npm run db:generate` - Generate Prisma client
+- `npm run db:migrate` - Run database migrations
+- `npm run server:dev` - Start WebSocket server in development
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+scribe-ai/
+├── app/                    # Next.js App Router
+│   ├── (auth)/            # Authentication routes
+│   ├── (dashboard)/       # Protected dashboard routes
+│   └── api/               # API routes
+├── components/            # React components
+├── lib/                   # Core utilities & business logic
+├── server/                # WebSocket server
+├── prisma/                # Database schema & migrations
+├── tests/                 # Test suites
+├── types/                 # TypeScript definitions
+└── config/                # Configuration files
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Architecture
 
-## Deploy on Vercel
+ScribeAI follows a modular, scalable architecture:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Frontend**: Next.js 14 with App Router for optimal performance
+- **Real-time Communication**: Socket.io for live transcription updates
+- **Database**: PostgreSQL with Prisma for type-safe database operations
+- **Authentication**: Better Auth for secure user management
+- **AI Integration**: Google Gemini API for transcription and summarization
+- **Testing**: Comprehensive test coverage with Vitest
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests for new functionality
+5. Run the test suite
+6. Submit a pull request
+
+## License
+
+Private - AttackCapital Internal Project
