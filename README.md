@@ -352,7 +352,7 @@ npm run docker:down
 
 ## 📝 License
 
-Private - AttackCapital Internal Project
+Private 
 
 ## 🙏 Acknowledgments
 
@@ -369,4 +369,4 @@ For issues, questions, or contributions, please open an issue on GitHub.
 
 ---
 
-**Built with ❤️ for AttackCapital**
+**Built with ❤️ by Aditya Kumar**
