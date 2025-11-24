@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: scribe-ai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: scribeai
+      POSTGRES_PASSWORD: scribeai_password
+      POSTGRES_DB: scribe_ai
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scribeai -d scribe_ai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - scribe-ai-network
+
+  # Optional: pgAdmin for database management
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: scribe-ai-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@scribeai.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - scribe-ai-network
+
+networks:
+  scribe-ai-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+

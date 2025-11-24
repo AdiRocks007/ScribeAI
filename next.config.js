@@ -1,8 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    serverComponentsExternalPackages: ['@prisma/client'],
-  },
+  serverExternalPackages: ['@prisma/client'],
   webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve.fallback = {
@@ -12,10 +10,14 @@ const nextConfig = {
         tls: false,
       };
     }
+    
+    // Ensure zod is resolved correctly for Better Auth
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      zod: require.resolve('zod'),
+    };
+    
     return config;
-  },
-  env: {
-    CUSTOM_KEY: process.env.CUSTOM_KEY,
   },
 };
 

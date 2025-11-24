@@ -1,136 +1,372 @@
-# ScribeAI
+# 🎙️ ScribeAI
 
-Enterprise-grade AI-powered meeting transcription platform built for AttackCapital.
+**Enterprise-grade AI-powered meeting transcription platform** built with Next.js, Socket.io, and Google Gemini API.
 
-## Features
+[![Next.js](https://img.shields.io/badge/Next.js-15.5-black)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](https://www.typescriptlang.org/)
+[![Socket.io](https://img.shields.io/badge/Socket.io-4.8-black)](https://socket.io/)
+[![Prisma](https://img.shields.io/badge/Prisma-6.2-2D3748)](https://www.prisma.io/)
 
-- 🎙️ Real-time audio capture from microphone or browser tabs
-- 🤖 AI-powered transcription using Google Gemini API
-- 📝 Intelligent meeting summaries and insights
-- 🔄 Real-time collaboration with Socket.io
-- 🔐 Secure authentication with Better Auth
-- 📊 Session management and history
-- 🎯 Production-ready architecture
+## ✨ Features
 
-## Tech Stack
+- 🎙️ **Real-time Audio Capture** - Record from microphone or browser tabs (Google Meet, Zoom, Teams)
+- 🤖 **AI-Powered Transcription** - Live transcription using Google Gemini API with speaker diarization
+- 📝 **Intelligent Summaries** - AI-generated meeting summaries with key points and action items
+- 🔄 **Real-time Updates** - Live transcription updates via WebSocket (Socket.io)
+- 🔐 **Secure Authentication** - Better Auth integration with email/password
+- 📊 **Session Management** - Complete session history with search, filters, and pagination
+- 📤 **Export Functionality** - Export sessions to JSON, TXT, or PDF formats
+- 🎯 **Production-Ready** - Comprehensive testing, error handling, and scalability features
 
-- **Frontend**: Next.js 14, React 19, TypeScript, Tailwind CSS
-- **Backend**: Node.js, Socket.io WebSocket server
-- **Database**: PostgreSQL with Prisma ORM
-- **Authentication**: Better Auth
-- **AI**: Google Gemini API
-- **Testing**: Vitest, React Testing Library
-- **Code Quality**: ESLint, Prettier
-
-## Getting Started
+## 🚀 Quick Start
 
 ### Prerequisites
 
-- Node.js 18+
-- PostgreSQL database
-- Google Gemini API key
+- **Node.js** 18+ 
+- **PostgreSQL** database (local or cloud)
+- **Google Gemini API** key ([Get one here](https://makersuite.google.com/app/apikey))
 
 ### Installation
 
-1. Clone the repository:
-
+1. **Clone the repository:**
 ```bash
-git clone <repository-url>
-cd scribe-ai
+git clone https://github.com/AdiRocks007/ScribeAI.git
+cd ScribeAI
 ```
 
-2. Install dependencies:
-
+2. **Install dependencies:**
 ```bash
 npm install
 ```
 
-3. Set up environment variables:
+3. **Set up environment variables:**
 
-```bash
-cp .env.example .env.local
+Create a `.env.local` file in the root directory:
+
+```env
+# Database
+DATABASE_URL="postgresql://user:password@localhost:5432/scribe_ai"
+
+# Google Gemini API
+GEMINI_API_KEY="your_gemini_api_key_here"
+
+# Better Auth
+BETTER_AUTH_SECRET="your_random_32_character_secret_here"
+BETTER_AUTH_URL="http://localhost:3000"
+
+# Socket.io Server
+NEXT_PUBLIC_SOCKET_URL="http://localhost:3001"
 ```
 
-Edit `.env.local` with your actual values:
-
-- `DATABASE_URL`: PostgreSQL connection string
-- `GEMINI_API_KEY`: Your Google Gemini API key
-- `BETTER_AUTH_SECRET`: Random 32+ character secret
-- `BETTER_AUTH_URL`: Your app URL (http://localhost:3000 for dev)
-- `NEXT_PUBLIC_SOCKET_URL`: WebSocket server URL
-
-4. Set up the database:
-
+4. **Set up the database:**
 ```bash
+# Generate Prisma client
 npm run db:generate
+
+# Run migrations
 npm run db:migrate
+
+# (Optional) Seed with sample data
+npm run db:seed
 ```
 
-5. Start the development servers:
+5. **Start the development servers:**
 
-Terminal 1 (Next.js app):
-
+**Terminal 1** - Next.js app:
 ```bash
 npm run dev
 ```
 
-Terminal 2 (WebSocket server):
-
+**Terminal 2** - WebSocket server:
 ```bash
 npm run server:dev
 ```
 
-## Available Scripts
+6. **Open your browser:**
+- Frontend: http://localhost:3000
+- WebSocket Server: http://localhost:3001
 
-- `npm run dev` - Start Next.js development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run format` - Format code with Prettier
-- `npm test` - Run test suite
-- `npm run test:ui` - Run tests with UI
-- `npm run type-check` - TypeScript type checking
-- `npm run db:generate` - Generate Prisma client
-- `npm run db:migrate` - Run database migrations
-- `npm run server:dev` - Start WebSocket server in development
-
-## Project Structure
+## 📁 Project Structure
 
 ```
 scribe-ai/
 ├── app/                    # Next.js App Router
-│   ├── (auth)/            # Authentication routes
+│   ├── (auth)/            # Authentication routes (login, signup)
 │   ├── (dashboard)/       # Protected dashboard routes
+│   │   ├── record/        # Recording interface
+│   │   └── sessions/      # Session history & details
 │   └── api/               # API routes
 ├── components/            # React components
+│   ├── auth/              # Authentication components
+│   ├── recording/         # Recording interface components
+│   └── sessions/          # Session management components
 ├── lib/                   # Core utilities & business logic
+│   ├── audio/             # Audio recording & processing
+│   ├── auth/              # Authentication client
+│   ├── socket/            # Socket.io client
+│   └── export/            # Export utilities
 ├── server/                # WebSocket server
+│   ├── socket/            # Socket.io handlers
+│   └── services/          # Business logic services
 ├── prisma/                # Database schema & migrations
-├── tests/                 # Test suites
+├── tests/                 # Test suites (unit, integration, e2e)
 ├── types/                 # TypeScript definitions
 └── config/                # Configuration files
 ```
 
-## Architecture
+## 🎯 Key Features
 
-ScribeAI follows a modular, scalable architecture:
+### Recording Interface (`/record`)
 
-- **Frontend**: Next.js 14 with App Router for optimal performance
-- **Real-time Communication**: Socket.io for live transcription updates
-- **Database**: PostgreSQL with Prisma for type-safe database operations
-- **Authentication**: Better Auth for secure user management
-- **AI Integration**: Google Gemini API for transcription and summarization
-- **Testing**: Comprehensive test coverage with Vitest
+- **Audio Source Selection** - Choose between microphone or browser tab sharing
+- **Real-time Transcription** - See transcriptions appear live as you speak
+- **Recording Controls** - Start, pause, resume, and stop recording
+- **Live Timer** - Track recording duration in real-time
+- **Session Status** - Visual indicators for recording state
+- **Processing Overlay** - Shows AI summary generation progress
+- **Summary Modal** - View AI-generated summaries with key points and action items
 
-## Contributing
+### Session History (`/sessions`)
+
+- **Session List** - Paginated list of all your recording sessions
+- **Search** - Full-text search across session titles and descriptions
+- **Filters** - Filter by status (Recording, Completed, Failed) and source type
+- **Session Cards** - Visual cards showing session metadata and preview
+- **Quick Actions** - View, export, or delete sessions directly from the list
+
+### Session Details (`/sessions/[id]`)
+
+- **Full Transcript** - Complete transcript with speaker labels and timestamps
+- **Summary Section** - AI-generated summary with key points and action items
+- **Metadata Display** - Status, source type, duration, and creation date
+- **Edit Functionality** - Update session title and description
+- **Export Options** - Export to JSON, TXT, or PDF with customizable options
+- **Delete Protection** - Confirmation dialog for session deletion
+
+## 📤 Export Formats
+
+- **JSON** - Complete session data including metadata, transcript, and summary
+- **TXT** - Plain text transcript with timestamps and speaker labels
+- **PDF** - Formatted document with transcript, summary, and metadata
+
+## 🛠️ Available Scripts
+
+### Development
+```bash
+npm run dev              # Start Next.js development server
+npm run server:dev       # Start WebSocket server in development
+```
+
+### Building
+```bash
+npm run build            # Build for production
+npm run start            # Start production server
+npm run build:server     # Build WebSocket server
+```
+
+### Database
+```bash
+npm run db:generate      # Generate Prisma client
+npm run db:migrate       # Run database migrations
+npm run db:studio        # Open Prisma Studio (database GUI)
+npm run db:seed          # Seed database with sample data
+npm run db:reset         # Reset database (destructive)
+```
+
+### Testing
+```bash
+npm test                 # Run test suite
+npm run test:ui          # Run tests with UI
+npm run test:integration # Run integration tests
+npm run test:e2e         # Run end-to-end tests (requires Playwright)
+```
+
+### Code Quality
+```bash
+npm run lint             # Run ESLint
+npm run type-check       # TypeScript type checking
+```
+
+## 🗄️ Database Setup
+
+### Local PostgreSQL with Docker
+
+```bash
+docker run --name scribe-ai-postgres \
+  -e POSTGRES_USER=scribeai \
+  -e POSTGRES_PASSWORD=your_password \
+  -e POSTGRES_DB=scribe_ai \
+  -p 5432:5432 \
+  -d postgres:15
+```
+
+Update your `.env.local`:
+```env
+DATABASE_URL="postgresql://scribeai:your_password@localhost:5432/scribe_ai"
+```
+
+### Cloud Database Options
+
+- **Supabase** - Free PostgreSQL with built-in auth
+- **Neon** - Serverless PostgreSQL
+- **Railway** - Simple PostgreSQL hosting
+- **PlanetScale** - Serverless MySQL (requires schema adjustments)
+
+## 🔐 Authentication
+
+ScribeAI uses **Better Auth** for secure authentication:
+
+- ✅ Email/Password authentication
+- ✅ Session management with automatic cleanup
+- ✅ Protected routes with middleware
+- ✅ Password strength validation
+- ✅ Audit logging
+
+### Usage Example
+
+```typescript
+import { useAuth } from '@/lib/auth/client';
+
+function MyComponent() {
+  const { user, isAuthenticated, login, logout } = useAuth();
+  
+  if (!isAuthenticated) {
+    return <LoginForm />;
+  }
+  
+  return (
+    <div>
+      <p>Welcome, {user.name}!</p>
+      <button onClick={logout}>Sign Out</button>
+    </div>
+  );
+}
+```
+
+## 🏗️ Architecture
+
+### Tech Stack
+
+- **Frontend**: Next.js 14 (App Router), React 19, TypeScript, Tailwind CSS
+- **Backend**: Node.js, Express, Socket.io WebSocket server
+- **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: Better Auth
+- **AI**: Google Gemini API (transcription & summarization)
+- **Testing**: Vitest, React Testing Library, Playwright
+- **Code Quality**: ESLint, Prettier
+
+### Real-time Communication
+
+ScribeAI uses **Socket.io** for real-time bidirectional communication:
+
+- **Audio Chunks** - Streamed from client to server
+- **Transcription Updates** - Real-time transcription segments
+- **Session Status** - Live session state updates
+- **Progress Updates** - AI processing progress
+
+### Audio Processing Flow
+
+1. **Capture** - Browser captures audio (microphone or tab)
+2. **Chunking** - Audio split into 1-second chunks
+3. **Streaming** - Chunks sent to server via WebSocket
+4. **Buffering** - Server buffers chunks (3 chunks = ~3 seconds)
+5. **Transcription** - Google Gemini API transcribes buffered audio
+6. **Storage** - Segments saved to database
+7. **Broadcast** - Transcription updates sent to client
+8. **Summary** - After recording stops, AI generates summary
+
+## 🧪 Testing
+
+### Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run specific test suites
+npm run test:integration
+npm run test:e2e
+
+# Run tests in watch mode
+npm test -- --watch
+```
+
+### Test Coverage
+
+- ✅ Unit tests for utilities and helpers
+- ✅ Integration tests for API routes
+- ✅ Component tests for React components
+- ✅ E2E tests for complete user flows
+
+## 🚢 Deployment
+
+### Environment Variables for Production
+
+```env
+DATABASE_URL="your_production_database_url"
+GEMINI_API_KEY="your_gemini_api_key"
+BETTER_AUTH_SECRET="your_production_secret"
+BETTER_AUTH_URL="https://your-domain.com"
+NEXT_PUBLIC_SOCKET_URL="https://your-socket-server.com"
+NODE_ENV="production"
+```
+
+### Build for Production
+
+```bash
+# Build Next.js app
+npm run build
+
+# Build WebSocket server
+npm run build:server
+
+# Start production servers
+npm run start              # Next.js
+npm run server:prod        # WebSocket server
+```
+
+### Docker Deployment
+
+```bash
+# Start PostgreSQL
+npm run docker:up
+
+# View logs
+npm run docker:logs
+
+# Stop services
+npm run docker:down
+```
+
+## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Make your changes
 4. Add tests for new functionality
-5. Run the test suite
-6. Submit a pull request
+5. Run the test suite (`npm test`)
+6. Commit your changes (`git commit -m 'Add amazing feature'`)
+7. Push to the branch (`git push origin feature/amazing-feature`)
+8. Open a Pull Request
 
-## License
+## 📝 License
 
 Private - AttackCapital Internal Project
+
+## 🙏 Acknowledgments
+
+- [Next.js](https://nextjs.org/) - React framework
+- [Socket.io](https://socket.io/) - Real-time communication
+- [Prisma](https://www.prisma.io/) - Database ORM
+- [Better Auth](https://www.better-auth.com/) - Authentication
+- [Google Gemini](https://ai.google.dev/) - AI transcription & summarization
+- [Tailwind CSS](https://tailwindcss.com/) - Styling
+
+## 📧 Support
+
+For issues, questions, or contributions, please open an issue on GitHub.
+
+---
+
+**Built with ❤️ for AttackCapital**

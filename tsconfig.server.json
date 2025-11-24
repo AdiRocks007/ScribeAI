@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "outDir": "./dist",
+    "rootDir": "./",
+    "noEmit": false,
+    "lib": ["ES2022"],
+    "target": "ES2022",
+    "moduleResolution": "node"
+  },
+  "include": [
+    "server/**/*",
+    "types/**/*",
+    "lib/auth/better-auth.config.ts",
+    "lib/db/prisma.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    ".next",
+    "app",
+    "components",
+    "hooks",
+    "lib/socket/client.ts"
+  ]
+}
+
