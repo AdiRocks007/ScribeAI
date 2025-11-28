@@ -4,8 +4,15 @@
  */
 
 const https = require('https');
+require('dotenv').config({ path: require('path').join(__dirname, '../../.env.local') });
 
-const API_KEY = 'AIzaSyAlVYvZBqYDTgPFtoEGD8MvRBoEOiurboA';
+const API_KEY = process.env.GEMINI_API_KEY;
+
+if (!API_KEY) {
+  console.error('❌ GEMINI_API_KEY environment variable is required');
+  console.error('💡 Set it in your .env.local file');
+  process.exit(1);
+}
 
 async function testApiKey() {
   console.log('\n🔑 Testing API key validity...\n');
