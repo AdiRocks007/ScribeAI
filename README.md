@@ -73,14 +73,24 @@ npm run db:seed
 
 5. **Start the development servers:**
 
-**Terminal 1** - Next.js app:
+**Single command** - Starts database (if needed), Next.js app, and WebSocket server:
 ```bash
 npm run dev
 ```
 
-**Terminal 2** - WebSocket server:
+This command will:
+- ✅ Check if Docker is running and start PostgreSQL container if needed
+- ✅ Wait for database to be ready
+- ✅ Start Next.js development server (http://localhost:3000)
+- ✅ Start WebSocket server (http://localhost:3001)
+
+**Alternative** - Run servers separately:
 ```bash
-npm run server:dev
+# Terminal 1: Next.js only
+npm run dev:next
+
+# Terminal 2: WebSocket server only
+npm run dev:server
 ```
 
 6. **Open your browser:**
@@ -154,8 +164,10 @@ scribe-ai/
 
 ### Development
 ```bash
-npm run dev              # Start Next.js development server
-npm run server:dev       # Start WebSocket server in development
+npm run dev              # Start everything (DB check, Next.js + WebSocket server)
+npm run dev:next         # Start Next.js development server only
+npm run dev:server       # Start WebSocket server only
+npm run server:dev       # Start WebSocket server in development (alternative)
 ```
 
 ### Building
@@ -192,19 +204,24 @@ npm run type-check       # TypeScript type checking
 
 ### Local PostgreSQL with Docker
 
+The easiest way is to use the provided `docker-compose.yml`:
+
 ```bash
-docker run --name scribe-ai-postgres \
-  -e POSTGRES_USER=scribeai \
-  -e POSTGRES_PASSWORD=your_password \
-  -e POSTGRES_DB=scribe_ai \
-  -p 5432:5432 \
-  -d postgres:15
+# Start PostgreSQL (or use npm run dev which does this automatically)
+npm run docker:up
+
+# Or manually:
+docker-compose up -d postgres
 ```
+
+**Database persistence**: Data is automatically persisted using Docker volumes. Your data will survive container restarts.
 
 Update your `.env.local`:
 ```env
-DATABASE_URL="postgresql://scribeai:your_password@localhost:5432/scribe_ai"
+DATABASE_URL="postgresql://scribeai:scribeai_password@localhost:5432/scribe_ai?schema=public"
 ```
+
+**Note**: The `npm run dev` command automatically checks and starts the database container if needed.
 
 ### Cloud Database Options
 
@@ -362,6 +379,75 @@ Private
 - [Better Auth](https://www.better-auth.com/) - Authentication
 - [Google Gemini](https://ai.google.dev/) - AI transcription & summarization
 - [Tailwind CSS](https://tailwindcss.com/) - Styling
+
+## 🔧 Troubleshooting
+
+### Database Connection Issues
+
+**Error: "Can't reach database server at localhost:5432"**
+
+1. **Check if Docker is running:**
+   ```bash
+   docker ps
+   ```
+
+2. **Start the database container:**
+   ```bash
+   npm run docker:up
+   # or
+   docker-compose up -d postgres
+   ```
+
+3. **Verify database is ready:**
+   ```bash
+   docker exec scribe-ai-postgres pg_isready -U scribeai -d scribe_ai
+   ```
+
+4. **Check database logs:**
+   ```bash
+   npm run docker:logs
+   # or
+   docker logs scribe-ai-postgres
+   ```
+
+### Database Persistence
+
+The database uses Docker volumes for persistence. Your data is stored in a Docker volume named `postgres_data` and will persist even if you:
+- Stop the container (`docker-compose down`)
+- Restart your computer
+- Update the Docker image
+
+**To completely reset the database** (⚠️ **WARNING**: This deletes all data):
+```bash
+docker-compose down -v  # Removes container and volume
+docker-compose up -d postgres  # Creates fresh database
+npm run db:migrate  # Run migrations again
+```
+
+**To backup your database:**
+```bash
+docker exec scribe-ai-postgres pg_dump -U scribeai scribe_ai > backup.sql
+```
+
+**To restore from backup:**
+```bash
+docker exec -i scribe-ai-postgres psql -U scribeai scribe_ai < backup.sql
+```
+
+### Port Already in Use
+
+If port 3000 or 3001 is already in use:
+```bash
+# Windows: Find process using port
+netstat -ano | findstr :3000
+
+# Kill the process (replace PID with actual process ID)
+taskkill /PID <PID> /F
+```
+
+### Environment Variables Not Loading
+
+Make sure your `.env.local` file is in the root directory and contains all required variables. The `npm run dev` command will check for database connectivity automatically.
 
 ## 📧 Support
 
