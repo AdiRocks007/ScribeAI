@@ -115,10 +115,14 @@ export async function processAudioChunk(
   processingChunks.add(chunkKey);
 
   try {
-    // Validate audio format
+    // Validate audio format (non-blocking - Gemini can handle various formats)
+    // Note: Aggregated buffers may not have format signature at start, so validation may fail
+    // but Gemini API can still process the audio correctly
     const isValid = audioProcessor.validateFormat(audioBuffer);
     if (!isValid) {
-      console.warn(`[Transcription] Invalid audio format for chunk ${sequenceNumber}`);
+      // This is just a warning - we'll still try to transcribe
+      // Aggregated buffers from multiple chunks may not have the signature at the start
+      console.log(`[Transcription] Audio format validation inconclusive for chunk ${sequenceNumber} (will attempt transcription anyway)`);
     }
 
     // Transcribe with Gemini

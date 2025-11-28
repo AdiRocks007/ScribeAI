@@ -37,7 +37,7 @@ export class GeminiService {
 
     const mimeType = options?.mimeType || 'audio/webm';
     const prompt = options?.includeSpeakerLabels
-      ? 'Transcribe this audio accurately with speaker labels if multiple speakers are detected. Format as "Speaker 1: [text]" for each speaker.'
+      ? 'Transcribe this audio accurately. Only add speaker labels (like "Speaker 1:", "Speaker 2:") if you detect multiple distinct speakers. If there is only one speaker, transcribe the text directly without any speaker labels.'
       : 'Transcribe this audio accurately.';
 
     try {
@@ -55,7 +55,19 @@ export class GeminiService {
         ]);
       });
 
-      const text = response.response.text().trim();
+      let text = response.response.text().trim();
+      
+      // Clean up transcription: Remove unnecessary "Speaker 1:" prefix if it's the only speaker
+      // This handles cases where Gemini adds speaker labels even for single speakers
+      if (text.startsWith('Speaker 1:') || text.startsWith('Speaker 1 :')) {
+        // Check if there are other speakers in the text
+        const hasMultipleSpeakers = /Speaker [2-9]|Speaker \d{2,}/i.test(text);
+        if (!hasMultipleSpeakers) {
+          // Only one speaker, remove the prefix
+          text = text.replace(/^Speaker 1:\s*/i, '').replace(/^Speaker 1\s*:\s*/i, '').trim();
+        }
+      }
+
       const confidence = this.estimateConfidence(text);
 
       if (text.length > 0) {
